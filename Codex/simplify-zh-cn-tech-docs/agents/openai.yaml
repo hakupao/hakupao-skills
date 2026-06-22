@@ -1,0 +1,4 @@
+interface:
+  display_name: "简体中文技术文档优化"
+  short_description: "把 AI 生成的技术文档改成适合大陆业务评审的清楚中文"
+  default_prompt: "Use $simplify-zh-cn-tech-docs to optimize this Markdown technical document for mainland Chinese business reviewers and IT beginners."

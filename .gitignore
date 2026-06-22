@@ -1,0 +1,41 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node and generated output
+node_modules/
+dist/
+build/
+coverage/
+
+# Claude Code local-only files
+.claude/settings.local.json
+.claude/agent-memory-local/
+
+# Codex local-only files
+.codex/
