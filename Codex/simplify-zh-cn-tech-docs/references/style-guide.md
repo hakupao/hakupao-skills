@@ -11,6 +11,7 @@ Optimize for:
 3. Mainland Simplified Chinese usage
 4. Business-review friendliness
 5. Low IT background requirement
+6. Sentence and paragraph coherence
 
 Do not optimize for ornate prose, marketing tone, or overly formal official-document style.
 
@@ -90,7 +91,54 @@ When a paragraph is for review or reporting, make the practical meaning clear:
 
 Avoid leaving only implementation details when business readers need purpose and impact.
 
-### 6. Handle acronyms carefully
+### 6. Rewrite unnatural sentences, not only words
+
+Do sentence-level rewriting when the original sentence is technically correct but does not read like natural Simplified Chinese.
+
+Prefer:
+
+- Put the actor and action close together.
+- Move conditions before results when that makes the sentence easier to follow.
+- Split one overloaded sentence into two or three short sentences.
+- Merge short fragments when they describe one continuous action.
+- Replace noun-heavy expressions with direct verbs.
+- Keep explicit logical relations such as "如果", "因此", "同时", "但", "需要注意".
+
+Avoid preserving awkward structure just because each word is correct.
+
+| Avoid | Prefer |
+| --- | --- |
+| 在用户完成信息输入之后，系统侧将会针对输入内容进行合法性校验，并在校验结果为通过的情况下完成保存处理。 | 用户填写信息后，系统会校验输入内容。校验通过后，系统保存数据。 |
+| 针对异常发生时的提示展示，需要前端侧进行对应文案的透出。 | 如果发生异常，前端需要显示对应的提示文案。 |
+| 该功能的使用对象主要面向需要进行订单状态确认的业务人员。 | 这个功能主要给需要确认订单状态的业务人员使用。 |
+
+### 7. Improve paragraph flow
+
+When a paragraph has the right facts but reads like a list of translated fragments, adjust the local flow so the reader can follow it in one pass.
+
+Good paragraph order for many technical documents:
+
+1. Purpose or background
+2. Trigger or condition
+3. System action
+4. User-visible result
+5. Risk, limitation, or next step
+
+Do not force every paragraph into this exact order. Use it as a reading check.
+
+Before:
+
+```markdown
+本功能用于订单状态查询。页面侧需要展示查询结果。查询失败时需要有兜底。业务人员可以通过订单号确认当前处理状态，避免人工联系仓库。
+```
+
+After:
+
+```markdown
+本功能用于帮助业务人员通过订单号查询订单处理状态，减少人工联系仓库确认的工作。页面需要展示查询结果；如果查询失败，系统需要给出备用处理办法，避免业务人员无法判断下一步操作。
+```
+
+### 8. Handle acronyms carefully
 
 Keep widely recognized acronyms when useful: API, SDK, UI, URL, HTTP, HTTPS, JSON, SQL, Git, Docker.
 
@@ -102,6 +150,22 @@ Explain acronyms that may block understanding:
 - ETL -> 数据抽取、转换和加载流程
 
 Avoid using acronyms as shorthand for ordinary Chinese phrases when no technical precision is gained.
+
+### 9. Preserve content while restructuring
+
+Restructuring a paragraph is safe only if the content stays identical. Change expression (word choice, sentence order, voice, nominalization); never change content (facts, conditions, dependencies, scope, modality, certainty).
+
+Watch for these silent content changes that slip in when a rewrite "reads better":
+
+| Drift | Example | Problem |
+| --- | --- | --- |
+| Added qualifier | 提升数据质量 → 有针对性地提升数据质量 | manner not in source |
+| Added speed / degree | 整体了解 → 快速整体了解 | speed not in source |
+| Verb shift | 支撑数据质量把控 → 呈现数据质量情况 | control became display |
+| Scope narrowed | 提升整体数据质量 → 提升数据质量 | dropped 整体 |
+| Invented specifics | "对质量情况有整体性了解" → naming exact metrics | source never lists them |
+
+When the source genuinely says little, keep the rewrite equally thin and add a `需确认` note instead of padding it with plausible detail. See `examples.md` Example 9.
 
 ## Sentence Patterns
 
